@@ -1,0 +1,16 @@
+{
+  "name": "estate-management",
+  "private": true,
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../admin-app && npm install && cd ../tenant-app && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:admin": "cd admin-app && npm run dev",
+    "dev:tenant": "cd tenant-app && npm run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:admin\" \"npm run dev:tenant\"",
+    "migrate": "cd backend && npm run migrate",
+    "seed": "cd backend && npm run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
