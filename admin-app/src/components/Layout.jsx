@@ -9,6 +9,10 @@ const navItems = [
   { to: '/calendar', label: 'Calendar' },
   { to: '/payments', label: 'Payments' },
   { to: '/announcements', label: 'Announcements' },
+  { to: '/screening', label: 'Screening' },
+  { to: '/leases', label: 'Leases' },
+  { to: '/documents', label: 'Documents' },
+  { to: '/maintenance', label: 'Maintenance' },
 ];
 
 export default function Layout() {

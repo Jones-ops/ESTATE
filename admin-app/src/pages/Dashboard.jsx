@@ -31,6 +31,8 @@ export default function Dashboard() {
     { label: 'Collected (Month)', value: `KES ${stats.totalCollectedThisMonth.toLocaleString()}`, color: 'bg-emerald-500' },
     { label: 'Pending Invoices', value: stats.pendingInvoices, color: 'bg-orange-500' },
     { label: 'Overdue', value: stats.overdueInvoices, color: 'bg-red-500' },
+    { label: 'Pending Maintenance', value: stats.pendingMaintenance, color: 'bg-purple-500' },
+    { label: 'Pending Screenings', value: stats.pendingScreenings, color: 'bg-teal-500' },
   ];
 
   return (

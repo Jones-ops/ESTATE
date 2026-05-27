@@ -7,6 +7,9 @@ const navItems = [
   { to: '/payments', label: 'Payment History' },
   { to: '/invoices', label: 'Invoices' },
   { to: '/announcements', label: 'Announcements' },
+  { to: '/maintenance', label: 'Maintenance' },
+  { to: '/documents', label: 'Documents' },
+  { to: '/lease', label: 'My Lease' },
   { to: '/profile', label: 'Profile' },
 ];
 

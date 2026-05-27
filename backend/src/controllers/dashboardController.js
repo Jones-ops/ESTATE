@@ -11,6 +11,8 @@ exports.adminStats = async (req, res) => {
       { count: pendingInvoices },
       { count: overdueInvoices },
       recentPayments,
+      { count: pendingMaintenance },
+      { count: pendingScreenings },
     ] = await Promise.all([
       db('houses').count('id as count').first(),
       db('houses').where({ status: 'occupied' }).count('id as count').first(),
@@ -30,6 +32,8 @@ exports.adminStats = async (req, res) => {
         .select('payments.*', 'tenants.name as tenant_name', 'houses.label as house_label')
         .leftJoin('tenants', 'payments.tenant_id', 'tenants.id')
         .leftJoin('houses', 'payments.house_id', 'houses.id'),
+      db('maintenance_requests').where({ status: 'pending' }).count('id as count').first(),
+      db('tenant_screening').where({ screening_status: 'pending' }).count('id as count').first(),
     ]);
 
     res.json({
@@ -41,6 +45,8 @@ exports.adminStats = async (req, res) => {
       totalCollectedThisMonth: parseFloat(totalCollected || 0),
       pendingInvoices: parseInt(pendingInvoices),
       overdueInvoices: parseInt(overdueInvoices),
+      pendingMaintenance: parseInt(pendingMaintenance),
+      pendingScreenings: parseInt(pendingScreenings),
       recentPayments,
     });
   } catch (err) {
@@ -54,7 +60,7 @@ exports.tenantDashboard = async (req, res) => {
     const tenantId = req.user.id;
     const houseId = req.user.houseId;
 
-    const [pendingInvoices, overdueInvoices, paymentHistory, house] = await Promise.all([
+    const [pendingInvoices, overdueInvoices, paymentHistory, house, activeRequests, lease] = await Promise.all([
       db('invoices').where({ tenant_id: tenantId, status: 'pending' }).orderBy('due_date'),
       db('invoices').where({ tenant_id: tenantId, status: 'overdue' }).orderBy('due_date'),
       db('payments')
@@ -62,6 +68,12 @@ exports.tenantDashboard = async (req, res) => {
         .orderBy('created_at', 'desc')
         .limit(10),
       db('houses').where({ id: houseId }).first(),
+      db('maintenance_requests')
+        .where({ tenant_id: tenantId })
+        .whereNot({ status: 'completed' })
+        .whereNot({ status: 'cancelled' })
+        .orderBy('created_at', 'desc'),
+      db('leases').where({ tenant_id: tenantId, is_active: true }).first(),
     ]);
 
     const totalDue = pendingInvoices.reduce((sum, inv) => sum + parseFloat(inv.amount), 0);
@@ -78,6 +90,8 @@ exports.tenantDashboard = async (req, res) => {
       nearestDue,
       pendingInvoices,
       paymentHistory,
+      activeRequests,
+      activeLease: lease,
     });
   } catch (err) {
     console.error('Tenant dashboard error:', err);

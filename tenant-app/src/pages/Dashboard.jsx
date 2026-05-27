@@ -97,6 +97,35 @@ export default function Dashboard() {
         </div>
       )}
 
+      {data.activeRequests?.length > 0 && (
+        <div className="mb-6">
+          <h2 className="text-lg font-semibold mb-3">Active Maintenance Requests</h2>
+          <div className="space-y-2">
+            {data.activeRequests.slice(0, 3).map((r) => (
+              <div key={r.id} className="bg-white p-3 rounded-lg shadow flex justify-between items-center">
+                <div>
+                  <p className="font-medium text-sm">{r.title}</p>
+                  <span className={`px-2 py-0.5 rounded text-xs font-medium ${
+                    r.status === 'in_progress' ? 'bg-blue-100 text-blue-700' : 'bg-yellow-100 text-yellow-700'
+                  }`}>{r.status}</span>
+                </div>
+                <Link to="/maintenance" className="text-blue-700 text-sm hover:underline">View</Link>
+              </div>
+            ))}
+            {data.activeRequests.length > 3 && <p className="text-sm text-gray-500">+{data.activeRequests.length - 3} more</p>}
+          </div>
+        </div>
+      )}
+
+      {data.activeLease && (
+        <div className="mb-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <p className="text-sm text-blue-800">
+            Active lease: <strong>{data.activeLease.house_label}</strong> | KES {parseFloat(data.activeLease.monthly_rent || 0).toLocaleString()}/mo
+            {!data.activeLease.signed_by_tenant && <Link to="/lease" className="ml-2 underline">Sign now</Link>}
+          </p>
+        </div>
+      )}
+
       <Link
         to="/pay"
         className="inline-block bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800 font-medium"

@@ -14,6 +14,10 @@ const invoiceRoutes = require('./routes/invoices');
 const paymentRoutes = require('./routes/payments');
 const announcementRoutes = require('./routes/announcements');
 const dashboardRoutes = require('./routes/dashboard');
+const screeningRoutes = require('./routes/screening');
+const leaseRoutes = require('./routes/leases');
+const documentRoutes = require('./routes/documents');
+const maintenanceRoutes = require('./routes/maintenance');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -62,6 +66,13 @@ app.use('/api/invoices', invoiceRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/announcements', announcementRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/screening', screeningRoutes);
+app.use('/api/leases', leaseRoutes);
+app.use('/api/documents', documentRoutes);
+app.use('/api/maintenance', maintenanceRoutes);
+
+// Serve uploaded files
+app.use('/uploads', express.static('uploads'));
 
 // Health check
 app.get('/api/health', (req, res) => {

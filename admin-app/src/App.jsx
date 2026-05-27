@@ -8,6 +8,10 @@ import Invoices from './pages/Invoices';
 import Calendar from './pages/Calendar';
 import Payments from './pages/Payments';
 import Announcements from './pages/Announcements';
+import Screening from './pages/Screening';
+import Leases from './pages/Leases';
+import Documents from './pages/Documents';
+import Maintenance from './pages/Maintenance';
 import Layout from './components/Layout';
 
 function ProtectedRoute({ children }) {
@@ -39,6 +43,10 @@ export default function App() {
         <Route path="calendar" element={<Calendar />} />
         <Route path="payments" element={<Payments />} />
         <Route path="announcements" element={<Announcements />} />
+        <Route path="screening" element={<Screening />} />
+        <Route path="leases" element={<Leases />} />
+        <Route path="documents" element={<Documents />} />
+        <Route path="maintenance" element={<Maintenance />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
